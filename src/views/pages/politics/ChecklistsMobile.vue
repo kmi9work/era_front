@@ -197,8 +197,10 @@ defineExpose({
                     {{ condition.description }}
                   </VListItemTitle>
 
-                  <VListItemSubtitle v-if="condition.requirement !== undefined">
-                    Требуется: {{ condition.requirement }} | 
+                  <VListItemSubtitle v-if="condition.current_value !== undefined">
+                    <template v-if="condition.requirement !== undefined && condition.requirement !== null">
+                      Требуется: {{ condition.requirement }} |
+                    </template>
                     Текущее: <strong>{{ condition.current_value }}</strong>
                   </VListItemSubtitle>
 
